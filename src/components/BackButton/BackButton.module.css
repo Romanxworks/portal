@@ -1,0 +1,19 @@
+.backButton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary);
+  color: white !important;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.backButton:hover {
+  background-color: var(--primary-hover);
+  text-decoration: none !important;
+}
+
+.backButton:active {
+  transform: translateY(1px);
+}

@@ -1,36 +1,190 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PromptPortal
 
-## Getting Started
+Образовательный портал по промпт-инжинирингу — искусству эффективного общения с искусственным интеллектом.
 
-First, run the development server:
+## Технологии
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Основной стек
+- **Next.js 16** — React-фреймворк с App Router для серверного рендеринга и маршрутизации
+- **React 19** — библиотека для построения пользовательского интерфейса
+- **TypeScript** — типизация для повышения надёжности кода
+
+### Работа с контентом
+- **gray-matter** — парсинг Markdown-файлов с YAML frontmatter (метаданные статей)
+- **react-markdown** — рендеринг Markdown в React-компоненты
+- **remark-gfm** — поддержка GitHub Flavored Markdown (таблицы, списки задач, зачёркивание)
+
+### Инструменты разработки
+- **ESLint** — статический анализ кода
+- **TypeScript ESLint** — правила линтинга для TypeScript
+
+---
+
+## Структура проекта
+
+```
+src/
+├── app/                          # App Router (маршруты)
+│   ├── layout.tsx                # Корневой layout (Header, Footer, metadata)
+│   ├── page.tsx                  # Главная страница со списком статей
+│   ├── globals.css               # Глобальные стили и CSS-переменные
+│   ├── about/
+│   │   └── page.tsx              # Страница "О проекте"
+│   └── articles/
+│       └── [slug]/
+│           └── page.tsx          # Динамическая страница статьи
+│
+├── components/                   # React-компоненты
+│   ├── Header/                   # Шапка сайта с навигацией
+│   ├── Footer/                   # Подвал сайта
+│   ├── ArticleCard/              # Карточка статьи в списке
+│   ├── ArticleContent/           # Рендерер Markdown-контента
+│   ├── Tag/                      # Тег статьи
+│   └── BackButton/               # Кнопка "Назад"
+│
+├── content/
+│   └── articles/                 # Markdown-файлы статей
+│
+└── lib/
+    └── articles.ts               # Утилиты для работы со статьями
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Компоненты
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Header
+Навигационная шапка с логотипом и ссылками на главную страницу и раздел "О проекте".
 
-## Learn More
+### Footer
+Подвал сайта с копирайтом и названием проекта.
 
-To learn more about Next.js, take a look at the following resources:
+### ArticleCard
+Карточка статьи для главной страницы. Отображает:
+- Дату публикации
+- Заголовок (кликабельная ссылка)
+- Краткое описание (excerpt)
+- Теги
+- Ссылку "Читать далее"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ArticleContent
+Компонент для рендеринга Markdown-контента статьи с поддержкой GFM (таблицы, списки задач).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Tag
+Стилизованный тег для категоризации статей.
 
-## Deploy on Vercel
+### BackButton
+Кнопка навигации для возврата к списку статей.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Формат статей
+
+Статьи хранятся в `src/content/articles/` в формате Markdown с frontmatter:
+
+```markdown
+---
+title: "Заголовок статьи"
+date: "2023-10-27"
+tags: ["Тег1", "Тег2"]
+---
+
+Текст статьи в Markdown...
+```
+
+### Доступные поля frontmatter
+| Поле | Обязательное | Описание |
+|------|--------------|----------|
+| `title` | Да | Заголовок статьи |
+| `date` | Да | Дата публикации (формат YYYY-MM-DD) |
+| `tags` | Нет | Массив тегов |
+| `excerpt` | Нет | Краткое описание (если не указано, генерируется автоматически) |
+
+---
+
+## Развертывание локально
+
+### Требования
+- Node.js 18+ 
+- npm, yarn, pnpm или bun
+
+### Шаги
+
+1. **Клонируйте репозиторий**
+   ```bash
+   git clone <url-репозитория>
+   cd portal
+   ```
+
+2. **Установите зависимости**
+   ```bash
+   npm install
+   ```
+
+3. **Запустите сервер разработки**
+   ```bash
+   npm run dev
+   ```
+
+4. **Откройте в браузере**
+   
+   Перейдите по адресу: [http://localhost:3000](http://localhost:3000)
+
+---
+
+## Как попробовать
+
+### Навигация по порталу
+
+1. **Главная страница** (`/`)
+   - Откройте [http://localhost:3000](http://localhost:3000)
+   - Вы увидите список доступных статей с карточками
+   - Каждая карточка содержит заголовок, дату, краткое описание и теги
+
+2. **Чтение статьи**
+   - Нажмите на заголовок статьи или ссылку "Читать далее →"
+   - Откроется страница с полным содержимым статьи
+   - Для возврата нажмите "← Назад к списку"
+
+3. **Страница "О проекте"**
+   - Нажмите "О проекте" в шапке сайта
+   - Увидите информацию о целях и содержании портала
+
+### Добавление новой статьи
+
+1. Создайте файл `src/content/articles/my-article.md`
+2. Добавьте frontmatter и контент:
+   ```markdown
+   ---
+   title: "Моя новая статья"
+   date: "2024-01-15"
+   tags: ["Пример", "Тест"]
+   ---
+   
+   Содержимое статьи...
+   ```
+3. Статья автоматически появится на главной странице
+
+---
+
+## Доступные скрипты
+
+| Команда | Описание |
+|---------|----------|
+| `npm run dev` | Запуск сервера разработки (порт 3000) |
+| `npm run build` | Сборка для продакшена |
+| `npm run start` | Запуск продакшен-сервера |
+| `npm run lint` | Проверка кода ESLint |
+
+---
+
+## Архитектура
+
+Проект построен на принципах разделения ответственности:
+
+- **Маршрутизация** — App Router Next.js с файловой маршрутизацией
+- **Контент** — Markdown-файлы с метаданными, парсятся на сервере
+- **Компоненты** — Переиспользуемые UI-компоненты с CSS-модулями
+- **Типизация** — TypeScript интерфейсы для данных статей
+
+Серверные функции в `lib/articles.ts` читают файлы из файловой системы и возвращают типизированные данные. Динамический маршрут `[slug]` позволяет открывать статьи по их URL-friendly идентификатору.
