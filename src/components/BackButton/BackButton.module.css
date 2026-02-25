@@ -1,19 +1,23 @@
 .backButton {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  background-color: var(--primary);
-  color: white !important;
-  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  text-decoration: none !important;
-  transition: background-color 0.2s, transform 0.1s;
+  color: var(--foreground-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: var(--transition-base);
+}
+
+.backButton span {
+  transition: transform 0.3s ease;
 }
 
 .backButton:hover {
-  background-color: var(--primary-hover);
-  text-decoration: none !important;
+  color: var(--foreground);
 }
 
-.backButton:active {
-  transform: translateY(1px);
+.backButton:hover span {
+  transform: translateX(-4px);
 }

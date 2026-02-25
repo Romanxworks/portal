@@ -6,10 +6,10 @@ interface BackButtonProps {
   text?: string;
 }
 
-export default function BackButton({ href, text = 'Назад к списку' }: BackButtonProps) {
+export default function BackButton({ href, text = 'Назад' }: BackButtonProps) {
   return (
     <Link href={href} className={styles.backButton}>
-      ← {text}
+      <span>←</span> {text}
     </Link>
   );
 }

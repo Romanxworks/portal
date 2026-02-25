@@ -1,7 +1,7 @@
 export default function AboutPage() {
   return (
-    <div className="prose">
-      <h1 style={{ fontSize: '3rem', marginBottom: '2rem' }}>О проекте</h1>
+    <div className="prose" style={{ paddingTop: '4rem' }}>
+      <h1>О проекте</h1>
       
       <section>
         <p>
@@ -14,7 +14,7 @@ export default function AboutPage() {
           Мы верим, что ИИ — это мощный инструмент, который может значительно повысить продуктивность каждого человека, если знать, как с ним правильно общаться.
         </p>
         
-        <h2 style={{ marginTop: '3rem' }}>Что вы найдете на портале:</h2>
+        <h2>Что вы найдете на портале:</h2>
         <ul>
           <li>Основы промпт-инжиниринга для новичков.</li>
           <li>Продвинутые техники и фреймворки.</li>

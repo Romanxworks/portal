@@ -1,29 +1,24 @@
 import { getAllArticles } from "@/lib/articles";
-import ArticleCard from "@/components/ArticleCard/ArticleCard";
-import Link from "next/link";
+import ArticlesGrid from "@/components/ArticlesGrid/ArticlesGrid";
+import styles from './page.module.css';
 
 export default function Home() {
   const articles = getAllArticles();
 
   return (
-    <div>
-      <section style={{ padding: '4rem 0', borderBottom: '1px solid var(--border)', marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>Промпт-инжиниринг</h1>
-        <p style={{ fontSize: '1.25rem', color: 'var(--secondary)', maxWidth: '600px' }}>
-          Образовательный портал о том, как эффективно общаться с искусственным интеллектом.
-          Статьи, гайды и лучшие практики.
+    <div className={styles.container}>
+      <section className={styles.hero}>
+        <h1>Мастерство Промпт-Инжиниринга</h1>
+        <p>
+          Погрузитесь в мир эффективного взаимодействия с ИИ. 
+          От основ до продвинутых техник в одном месте.
         </p>
+        <a href="#articles" className={styles.cta}>
+          Начать обучение
+        </a>
       </section>
 
-      <section>
-        {articles.length > 0 ? (
-          articles.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
-          ))
-        ) : (
-          <p>Статей пока нет. Загляните позже!</p>
-        )}
-      </section>
+      <ArticlesGrid articles={articles} />
     </div>
   );
 }

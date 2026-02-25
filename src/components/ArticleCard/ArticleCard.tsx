@@ -24,7 +24,7 @@ export default function ArticleCard({ article }: ArticleCardProps) {
       </div>
       <div className={styles.footer}>
         <Link href={`/articles/${article.slug}`} className={styles.readMore}>
-          Читать далее →
+          Читать статью <span>→</span>
         </Link>
       </div>
     </article>  );
