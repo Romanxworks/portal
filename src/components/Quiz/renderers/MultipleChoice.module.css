@@ -1,0 +1,103 @@
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition-base);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+
+.option:hover:not(:disabled) {
+  background: var(--card-hover-bg);
+  border-color: var(--foreground-muted);
+}
+
+.option.selected {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.option.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.option.incorrect {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition-base);
+}
+
+.selected .checkbox {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.correct .checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.incorrect .checkbox {
+  background: var(--error);
+  border-color: var(--error);
+}
+
+.checkIcon {
+  color: var(--background);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.text {
+  flex: 1;
+}
+
+.submitBtn {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary);
+  color: var(--background);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

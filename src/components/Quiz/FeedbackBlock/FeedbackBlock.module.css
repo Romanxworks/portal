@@ -1,0 +1,51 @@
+.feedback {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  animation: slideIn 0.3s ease-out;
+}
+
+.feedback.correct {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.feedback.incorrect {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.icon {
+  font-size: 1.25rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.message {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.message strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.message p {
+  margin: 0;
+  color: var(--foreground);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
