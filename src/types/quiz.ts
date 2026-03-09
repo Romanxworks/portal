@@ -61,3 +61,54 @@ export interface QuizState {
   selectedAnswers: any; // Зависит от типа теста
   isSubmitted: boolean;
 }
+
+// =========================
+// Многовопросные тесты
+// =========================
+
+export interface TestQuestion {
+  /**
+   * Уникальный идентификатор вопроса внутри теста
+   */
+  id: string;
+  /**
+   * Собственно вопрос в одном из поддерживаемых форматов квиза
+   */
+  quiz: QuizData;
+  /**
+   * Вес вопроса в общем результате (по умолчанию 1 балл)
+   */
+  score?: number;
+}
+
+export interface TestResultLevel {
+  /**
+   * Минимальный процент (0–100), с которого действует этот уровень
+   */
+  minPercent: number;
+  title: string;
+  message: string;
+}
+
+export interface TestData {
+  /**
+   * Идентификатор теста (совпадает с именем JSON-файла в content/quizzes)
+   */
+  id: string;
+  /**
+   * Заголовок теста
+   */
+  title: string;
+  /**
+   * Необязательное описание/подзаголовок
+   */
+  description?: string;
+  /**
+   * Список вопросов теста
+   */
+  questions: TestQuestion[];
+  /**
+   * Конфигурация уровней результата (по проценту правильных ответов)
+   */
+  results?: TestResultLevel[];
+}

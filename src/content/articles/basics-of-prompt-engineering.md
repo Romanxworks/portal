@@ -34,3 +34,11 @@ basics-order-steps-1
 ```quiz
 basics-quiz-1
 ```
+
+---
+
+### Итоговый тест по материалу
+
+```test
+basics-test-1
+```

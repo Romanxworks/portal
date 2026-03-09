@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { FillTheBlankQuiz } from '../../../types/quiz';
 import { useQuizStore } from '../../../store/useQuizStore';
 import QuizCard from '../QuizCard';
@@ -13,21 +13,14 @@ export default function FillTheBlank({ data }: FillTheBlankProps) {
   const { getAnswer, setAnswer, resetAnswer } = useQuizStore();
   const savedAnswer = getAnswer(data.id);
   
-  const [answers, setAnswers] = useState<string[]>([]);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
+  const [answers, setAnswers] = useState<string[]>(() => {
     if (savedAnswer) {
-      setAnswers(savedAnswer.selectedAnswers || []);
-    } else {
-      // Инициализируем пустыми строками по количеству пропусков
-      const blankCount = (data.text.match(/\[blank\]/g) || []).length;
-      setAnswers(new Array(blankCount).fill(''));
+      return savedAnswer.selectedAnswers || [];
     }
-  }, [savedAnswer, data.text]);
-
-  if (!isMounted) return null;
+    // Инициализируем пустыми строками по количеству пропусков
+    const blankCount = (data.text.match(/\[blank\]/g) || []).length;
+    return new Array(blankCount).fill('');
+  });
 
   const isSubmitted = savedAnswer?.isSubmitted || false;
   const status = savedAnswer?.status || 'unanswered';
